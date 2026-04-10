@@ -46,11 +46,22 @@
                 $"{flight.Id}," +
                 $"{flight.TakeoffTime.ToString(DateFormat)}," +
                 $"{landingTime}," +
-                $"{flight.Airplane?.Immatriculation}," +
-                $"{flight.Airplane?.Type}," +
-                $"{pilot}," +
-                $"{copilot}," +
-                $"{flight.Task}");
+                $"{EscapeCsvField(flight.Airplane?.Immatriculation)}," +
+                $"{EscapeCsvField(flight.Airplane?.Type)}," +
+                $"{EscapeCsvField(pilot)}," +
+                $"{EscapeCsvField(copilot)}," +
+                $"{EscapeCsvField(flight.Task)}");
+        }
+
+        private static string EscapeCsvField(string field)
+        {
+            if (string.IsNullOrEmpty(field))
+                return field ?? string.Empty;
+
+            if (field.Contains(',') || field.Contains('"') || field.Contains('\n'))
+                return $"\"{field.Replace("\"", "\"\"")}\"";
+
+            return field;
         }
     }
 }

@@ -36,9 +36,10 @@
                 throw new InvalidOperationException("Failed to retrieve club users.");
             }
             var clubUsersJson = response.Content;
-            var clubUsers = System.Text.Json.JsonSerializer.Deserialize<List<ClubUser>>(clubUsersJson);
+            var clubUsers = System.Text.Json.JsonSerializer.Deserialize<List<ClubUser>>(clubUsersJson)
+                ?? throw new InvalidOperationException("Failed to deserialize club users response.");
 
-            return clubUsers; 
+            return clubUsers;
         }
 
         private List<PersonModel> TransformToPersonModel(IList<ClubUser> users)

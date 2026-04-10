@@ -1,14 +1,6 @@
 ﻿namespace FlightLogNet.Repositories
 {
     using System;
-    using System.Diagnostics;
-
-    using Models;
-    using Repositories;
-    using Repositories.Entities;
-
-    using Microsoft.Extensions.Configuration;
-    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -25,13 +17,13 @@
         {
             using var dbContext = new LocalDatabaseContext(configuration);
 
-            var flights2 = dbContext.Flights
+            var flights = dbContext.Flights
                 .Where(flight => flight.Type == type)
                 .Include(flight => flight.Airplane).ThenInclude(airplane => airplane.ClubAirplane).ThenInclude(ca => ca.AirplaneType)
                 .Include(flight => flight.Pilot).ThenInclude(person => person.Address)
                 .Include(flight => flight.Copilot).ThenInclude(person => person.Address);
 
-            return flights2.Select(f => f.ToModel()).ToList();
+            return flights.Select(f => f.ToModel()).ToList();
         }
 
         public IList<FlightModel> GetFlightsInTheAir()
@@ -39,6 +31,9 @@
             using var dbContext = new LocalDatabaseContext(configuration);
 
             var flightsInTheAir = dbContext.Flights.Where(f => f.LandingTime == null)
+                .Include(flight => flight.Airplane).ThenInclude(airplane => airplane.ClubAirplane).ThenInclude(ca => ca.AirplaneType)
+                .Include(flight => flight.Pilot).ThenInclude(person => person.Address)
+                .Include(flight => flight.Copilot).ThenInclude(person => person.Address)
                 .OrderBy(f => f.TakeoffTime)
                 .ThenByDescending(f => f.Type);
             return flightsInTheAir.Select(f => f.ToModel()).ToList();
