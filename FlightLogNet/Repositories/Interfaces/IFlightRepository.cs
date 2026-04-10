@@ -6,6 +6,8 @@
 
     public interface IFlightRepository
     {
+        IList<FlightModel> GetFlightsInTheAir();
+
         IList<ReportModel> GetReport();
 
         void LandFlight(FlightLandingModel landingModel);
@@ -14,6 +16,6 @@
 
         long CreateFlight(CreateFlightModel model);
 
-        IList<FlightModel> GetAllFlights();
+        IList<FlightModel> GetAllFlights(FlightType type);
     }
 }

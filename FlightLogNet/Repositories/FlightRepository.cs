@@ -1,6 +1,14 @@
 ﻿namespace FlightLogNet.Repositories
 {
     using System;
+    using System.Diagnostics;
+
+    using Models;
+    using Repositories;
+    using Repositories.Entities;
+
+    using Microsoft.Extensions.Configuration;
+    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -13,21 +21,28 @@
 
     public class FlightRepository(IConfiguration configuration) : IFlightRepository
     {
-        // TODO 2.1: Upravte metodu tak, aby vrátila pouze lety specifického typu
-        public IList<FlightModel> GetAllFlights()
+        public IList<FlightModel> GetAllFlights(FlightType type)
         {
             using var dbContext = new LocalDatabaseContext(configuration);
 
-            var flights = dbContext.Flights
+            var flights2 = dbContext.Flights
+                .Where(flight => flight.Type == type)
                 .Include(flight => flight.Airplane).ThenInclude(airplane => airplane.ClubAirplane).ThenInclude(ca => ca.AirplaneType)
                 .Include(flight => flight.Pilot).ThenInclude(person => person.Address)
                 .Include(flight => flight.Copilot).ThenInclude(person => person.Address);
 
-            return flights.Select(f => f.ToModel()).ToList();
+            return flights2.Select(f => f.ToModel()).ToList();
         }
 
-        // TODO 2.3: Vytvořte metodu, která načte letadla, která jsou ve vzduchu, seřadí je od nejstarších,
-        // a v případě shody dá vlečné pred kluzák, který táhne
+        public IList<FlightModel> GetFlightsInTheAir()
+        {
+            using var dbContext = new LocalDatabaseContext(configuration);
+
+            var flightsInTheAir = dbContext.Flights.Where(f => f.LandingTime == null)
+                .OrderBy(f => f.TakeoffTime)
+                .ThenByDescending(f => f.Type);
+            return flightsInTheAir.Select(f => f.ToModel()).ToList();
+        }
 
         public void LandFlight(FlightLandingModel landingModel)
         {

@@ -9,7 +9,7 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/FlightLogNet/bin/Debug/net7.0/FlightLogNet.dll",
+            "program": "${workspaceFolder}/FlightLogNet/bin/Debug/net10.0/FlightLogNet.dll",
             "args": [],
             "cwd": "${workspaceFolder}/FlightLogNet",
             "stopAtEntry": false,
@@ -30,6 +30,13 @@
             "type": "coreclr",
             "request": "attach",
             "processId": "${command:pickProcess}"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Full Stack (backend + frontend)",
+            "configurations": [".NET Core Launch (web)"],
+            "preLaunchTask": "frontend: start"
         }
     ]
 }

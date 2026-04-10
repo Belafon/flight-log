@@ -5,6 +5,11 @@
     using Microsoft.AspNetCore.Mvc;
     using Microsoft.Extensions.Logging;
 
+    using System;
+    using System.Collections.Generic;
+    
+    using Models;
+
     [EnableCors]
     public class AirplaneController(ILogger<AirplaneController> logger, AirplaneFacade airplaneFacade)
         : ControllerBase
@@ -13,5 +18,12 @@
         // Letadla získáte voláním airplaneFacade
         // dotazované URL je /airplane
         // Odpověď by měla být kolekce AirplaneModel
+
+        [HttpGet]
+        public IEnumerable<AirplaneModel> GetClubAirplanes()
+        {
+            logger.LogDebug("Getting club airplanes.");
+            return airplaneFacade.GetClubAirplanes();
+        }
     }
 }

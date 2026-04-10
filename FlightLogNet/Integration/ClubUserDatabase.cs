@@ -8,8 +8,9 @@
     using Microsoft.Extensions.Configuration;
 
     using RestSharp;
+    using System;
 
-    public class ClubUserDatabase(IConfiguration configuration) : IClubUserDatabase
+    public class ClubUserDatabase(IConfiguration configuration, IRestClient restClient) : IClubUserDatabase
     {
         // TODO 8.1: Přidejte si / použijte přes dependency injection configuraci
 
@@ -30,7 +31,18 @@
         {
             // TODO 8.2: Naimplementujte volání endpointu ClubDB pomocí RestSharp
 
-            return null;
+            var baseUrl = configuration["ClubUsersApi"];
+            var request = new RestRequest(baseUrl, Method.Get);
+
+            var response = restClient.Execute(request);
+            if (!response.IsSuccessful)
+            {
+                throw new InvalidOperationException("Failed to retrieve club users.");
+            }
+            var clubUsersJson = response.Content;
+            var clubUsers = System.Text.Json.JsonSerializer.Deserialize<List<ClubUser>>(clubUsersJson);
+
+            return clubUsers; 
         }
 
         private List<PersonModel> TransformToPersonModel(IList<ClubUser> users)
