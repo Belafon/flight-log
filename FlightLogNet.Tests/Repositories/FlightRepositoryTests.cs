@@ -36,7 +36,7 @@ namespace FlightLogNet.Tests.Repositories
             Assert.True(result.Count == 2, "In test database is 2 gliders.");
         }
 
-        [Fact(Skip = "Not correctly implemented.")]
+        [Fact]
         public void GetAirplanesInAir_ReturnFlightModels()
         {
             // Arrange
@@ -44,9 +44,7 @@ namespace FlightLogNet.Tests.Repositories
             var flightRepository = this.CreateFlightRepository();
 
             // Act
-            // TODO 2.4: Doplňte metodu repozitáře a odstraňte přeskočení testu (skip)
-            var result = flightRepository.GetAllFlights();
-            //var result = flightRepository.GetAirplanesInAir();
+            var result = flightRepository.GetFlightsInTheAir();
 
             // Assert
             Assert.NotEmpty(result);
