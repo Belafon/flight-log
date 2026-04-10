@@ -12,8 +12,6 @@
 
     public class ClubUserDatabase(IConfiguration configuration, IRestClient restClient) : IClubUserDatabase
     {
-        // TODO 8.1: Přidejte si / použijte přes dependency injection configuraci
-
         public bool TryGetClubUser(long memberId, out PersonModel personModel)
         {
             personModel = this.GetClubUsers().FirstOrDefault(person => person.MemberId == memberId);
@@ -29,8 +27,6 @@
 
         private List<ClubUser> ReceiveClubUsers()
         {
-            // TODO 8.2: Naimplementujte volání endpointu ClubDB pomocí RestSharp
-
             var baseUrl = configuration["ClubUsersApi"];
             var request = new RestRequest(baseUrl, Method.Get);
 
@@ -47,7 +43,7 @@
 
         private List<PersonModel> TransformToPersonModel(IList<ClubUser> users)
         {
-            return null;
+            return users.Select(u => u.ToPersonModel()).ToList();
         }
     }
 }
